@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build-test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 22
 
     # Sets permissions of the GITHUB_TOKEN to allow release
@@ -35,7 +35,7 @@ jobs:
           cache: true
 
       - name: Setup cache for Chromium binary
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cache/puppeteer
           key: ${{ runner.os }}-pnpm-12-chromium-${{ hashFiles('pnpm-lock.yaml') }}
@@ -73,7 +73,7 @@ jobs:
 
       - name: Cache Playwright
         id: playwright-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-browsers-2-${{ env.PLAYWRIGHT_VERSION }}-${{ runner.os }}
