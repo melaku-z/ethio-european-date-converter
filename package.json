@@ -41,12 +41,12 @@
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
-    "@tsconfig/node24": "^24.0.4",
+    "@tsconfig/node26": "^26.0.2",
     "@types/eslint": "^9.6.1",
     "@types/jsdom": "^28.0.3",
     "@types/koa": "^3.0.3",
     "@types/koa-static": "^4.0.4",
-    "@types/node": "^24.13.2",
+    "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/browser": "^5.1.0",
     "@vitest/eslint-plugin": "^1.6.28",
@@ -80,9 +80,9 @@
     "workbox-window": "^7.4.1",
     "wrangler": "^4.167.0"
   },
-  "engines": {
-    "node": ">=24",
-    "pnpm": ">=11.7.0"
+  "devEngines": {
+    "node": ">=26",
+    "pnpm": ">=12"
   },
   "private": true
 }

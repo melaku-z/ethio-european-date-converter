@@ -33,15 +33,11 @@ jobs:
         with:
           fetch-depth: '0'
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         with:
-          version: 11
-
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
+          version: 12
+          runtime: node@26
+          cache: true
 
       - name: pnpm install
         run: pnpm install
@@ -61,7 +57,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           log-accepted-android-sdk-licenses: false
 

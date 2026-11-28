@@ -38,7 +38,8 @@
     "format": "prettier . --write"
   },
   "devEngines": {
-    "node": ">=24"
+    "node": ">=26",
+    "pnpm": ">=12"
   },
   "repository": {
     "type": "git",

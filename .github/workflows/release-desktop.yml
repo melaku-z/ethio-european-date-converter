@@ -45,14 +45,11 @@ jobs:
         with:
           workspaces: './src-tauri -> target'
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         with:
-          version: 11
-      - name: Sync node version and setup cache
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
+          version: 12
+          runtime: node@26
+          cache: true
 
       - name: Install frontend dependencies
         run: pnpm install

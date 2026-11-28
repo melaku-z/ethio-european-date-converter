@@ -28,21 +28,17 @@ jobs:
         with:
           fetch-depth: '0'
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         with:
-          version: 11
-
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
+          version: 12
+          runtime: node@26
+          cache: true
 
       - name: Setup cache for Chromium binary
         uses: actions/cache@v5
         with:
           path: ~/.cache/puppeteer
-          key: ${{ runner.os }}-pnpm-11-chromium-${{ hashFiles('pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-pnpm-12-chromium-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: pnpm install
         run: pnpm install
@@ -151,15 +147,11 @@ jobs:
         with:
           fetch-depth: '0'
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/setup@v3
         with:
-          version: 11
-
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
+          version: 12
+          runtime: node@26
+          cache: true
 
       - name: pnpm install
         run: pnpm install
