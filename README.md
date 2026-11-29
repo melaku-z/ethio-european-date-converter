@@ -49,7 +49,7 @@ If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has a
 
 ### Customize configuration
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+Build, test, lint, and format settings use [Vite Plus](https://viteplus.dev/guide/).
 
 ### Project Setup
 
@@ -72,7 +72,7 @@ pnpm build
 #### Run Unit Tests with [Vitest](https://vitest.dev/)
 
 ```sh
-pnpm test:unit
+pnpm test
 ```
 
 #### Run End-to-End Tests with [Playwright](https://playwright.dev)
@@ -88,10 +88,13 @@ pnpm build
 pnpm test:e2e
 ```
 
-#### Lint with [ESLint](https://eslint.org/)
+#### Check formatting, lint, and types with Vite Plus
 
 ```sh
-pnpm lint
+pnpm check
+
+# Apply formatting and lint fixes
+pnpm check:fix
 ```
 
 ## License

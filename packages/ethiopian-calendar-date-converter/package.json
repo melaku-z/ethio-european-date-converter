@@ -9,24 +9,26 @@
   "author": "Melaku Zewdu <melaku44@gmail.com>",
   "type": "module",
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/coverage-v8": "catalog:",
     "dts-bundle-generator": "^9.5.1",
-    "eslint": "^9.39.5",
-    "prettier": "^3.8.4",
     "typescript": "~6.0.3",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vite-plus": "catalog:"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vp test run",
     "prepublishOnly": "pnpm lint && pnpm build && pnpm test",
-    "dev": "vite --host",
-    "build": "tsc && vite build && dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "lint:scripts": "eslint . --ext .ts --fix",
-    "lint": "pnpm lint:scripts && pnpm format",
-    "format": "prettier . --write"
+    "dev": "vp dev --host",
+    "build": "tsc && vp build && dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
+    "test:watch": "vp test",
+    "test:coverage": "vp test run --coverage",
+    "lint:scripts": "vp lint",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "lint:fix": "vp lint --fix",
+    "format:check": "vp fmt --check",
+    "check": "vp check"
   },
   "devEngines": {
     "node": ">=26",

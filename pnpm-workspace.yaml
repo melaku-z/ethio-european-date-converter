@@ -7,6 +7,8 @@ minimumReleaseAge: 2880 # two day
 overrides:
   ethiopian-calendar-date-converter: workspace:*
   ethiopian-calendar-date-converter-vue: workspace:*
+  vite@*: 'catalog:'
+  vitest@*: 'catalog:'
 allowBuilds:
   esbuild: false
   puppeteer: false
@@ -15,3 +17,13 @@ allowBuilds:
 minimumReleaseAgeExclude:
   # Renovate security update: vite@8.2.4
   - vite@8.2.4
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vitest: 5.1.1
+  vite-plus: 1.8.0
+  '@vitest/coverage-v8': 5.1.1
+peerDependencyRules:
+  allowAny:
+    - vitest
+  allowedVersions:
+    vitest: '*'

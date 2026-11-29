@@ -1,6 +1,6 @@
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
-import { defineConfig } from 'vite'
+import { defineConfig, lazyPlugins } from 'vite-plus'
 
 import packageJson from './package.json'
 
@@ -23,7 +23,7 @@ const fileName = {
 } as const
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: lazyPlugins(() => [vue()]),
   build: {
     lib: {
       entry: path.resolve(

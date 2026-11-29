@@ -45,8 +45,8 @@ jobs:
         env:
           CI: true
 
-      - name: lint
-        run: pnpm lint && pnpm format:check
+      - name: Check formatting, lint, and types
+        run: pnpm check
 
       - name: build
         run: pnpm build

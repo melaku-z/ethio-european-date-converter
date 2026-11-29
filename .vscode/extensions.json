@@ -1,13 +1,12 @@
 {
   "recommendations": [
     "Vue.vscode-typescript-vue-plugin",
-    "dbaeumer.vscode-eslint",
     "vue.volar",
     "stylelint.vscode-stylelint",
     "cpylua.language-postcss",
     "bradlc.vscode-tailwindcss",
     "sonarsource.sonarlint-vscode",
     "vitest.explorer",
-    "esbenp.prettier-vscode"
+    "VoidZero.vite-plus-extension-pack"
   ]
 }

@@ -1,5 +1,5 @@
 import path from 'path'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite-plus'
 
 import packageJson from './package.json'
 
@@ -28,7 +28,7 @@ export default defineConfig({
       entry: path.resolve(__dirname, 'src/ethiopianCalendarDateConverter.ts'),
       name: getPackageNameCamelCase(),
       formats: ['es', 'cjs', 'iife'],
-      fileName: (format) => fileName[format],
+      fileName: (format) => fileName[format as keyof typeof fileName],
     },
   },
 })

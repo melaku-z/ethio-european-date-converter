@@ -38,3 +38,4 @@ mobile/android/app/build/*
 desktop/src-tauri/target
 .vite-ssg-temp
 *.tsbuildinfo
+.vitest/

@@ -29,11 +29,11 @@ pnpm install ethiopian-calendar-date-converter-vue
 ## Usage
 
 ```js
-import { defineComponent } from 'vue'
 import {
   useEthTodayDateTimeText,
   useCalendarConverter,
 } from 'ethiopian-calendar-date-converter-vue'
+import { defineComponent } from 'vue'
 
 export default defineComponent({
   setup() {

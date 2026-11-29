@@ -6,7 +6,7 @@ import { Server } from 'http'
 import lighthouse from 'lighthouse'
 import Result from 'lighthouse/types/lhr/lhr'
 import puppeteer from 'puppeteer'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
 
 import { startServer } from './serverStartup'
 
