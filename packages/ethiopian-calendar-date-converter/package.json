@@ -10,7 +10,6 @@
   "type": "module",
   "devDependencies": {
     "@vitest/coverage-v8": "catalog:",
-    "dts-bundle-generator": "^10.0.0",
     "typescript": "~6.0.3",
     "vite": "catalog:",
     "vitest": "catalog:",
@@ -20,7 +19,7 @@
     "test": "vp test run",
     "prepublishOnly": "pnpm lint && pnpm build && pnpm test",
     "dev": "vp dev --host",
-    "build": "tsc && vp build && dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
+    "build": "tsc && vp pack",
     "test:watch": "vp test",
     "test:coverage": "vp test run --coverage",
     "lint:scripts": "vp lint",
@@ -52,9 +51,14 @@
   "types": "./dist/ethiopian-calendar-date-converter.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/ethiopian-calendar-date-converter.d.ts",
-      "require": "./dist/ethiopian-calendar-date-converter.cjs",
-      "import": "./dist/ethiopian-calendar-date-converter.mjs"
+      "import": {
+        "types": "./dist/ethiopian-calendar-date-converter.d.ts",
+        "default": "./dist/ethiopian-calendar-date-converter.mjs"
+      },
+      "require": {
+        "types": "./dist/ethiopian-calendar-date-converter.d.cts",
+        "default": "./dist/ethiopian-calendar-date-converter.cjs"
+      }
     }
   }
 }

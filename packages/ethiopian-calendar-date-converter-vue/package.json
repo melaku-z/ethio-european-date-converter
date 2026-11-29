@@ -13,7 +13,6 @@
     "@vitest/coverage-v8": "catalog:",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
-    "dts-bundle-generator": "^10.0.0",
     "typescript": "~6.0.3",
     "vite": "catalog:",
     "vitest": "catalog:",
@@ -29,7 +28,7 @@
     "test": "vp test run",
     "prepublishOnly": "pnpm lint && pnpm build && pnpm test",
     "dev": "vp dev --host",
-    "build": "tsc && vp build && dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
+    "build": "tsc --project tsconfig.app.json && vp pack",
     "test:watch": "vp test",
     "test:coverage": "vp test run --coverage",
     "lint:scripts": "vp lint",
@@ -61,9 +60,14 @@
   "types": "./dist/ethiopian-calendar-date-converter-vue.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/ethiopian-calendar-date-converter-vue.d.ts",
-      "require": "./dist/ethiopian-calendar-date-converter-vue.cjs",
-      "import": "./dist/ethiopian-calendar-date-converter-vue.mjs"
+      "import": {
+        "types": "./dist/ethiopian-calendar-date-converter-vue.d.ts",
+        "default": "./dist/ethiopian-calendar-date-converter-vue.mjs"
+      },
+      "require": {
+        "types": "./dist/ethiopian-calendar-date-converter-vue.d.cts",
+        "default": "./dist/ethiopian-calendar-date-converter-vue.cjs"
+      }
     }
   }
 }

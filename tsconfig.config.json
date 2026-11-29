@@ -6,8 +6,7 @@
     "package.json",
     "playwright.config.*",
     "tailwind.config.*",
-    "packages/ethiopian-calendar-date-converter/dts-bundle-generator.config.cjs",
-    "packages/ethiopian-calendar-date-converter-vue/dts-bundle-generator.config.cjs"
+    "packages/*/vite.config.ts"
   ],
   "compilerOptions": {
     "noEmit": true,

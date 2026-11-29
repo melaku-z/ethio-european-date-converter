@@ -1,50 +1,35 @@
 import vue from '@vitejs/plugin-vue'
-import path from 'path'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 
 import packageJson from './package.json'
 
-const getPackageName = () => {
-  return packageJson.name as string
-}
-
-const getPackageNameCamelCase = () => {
-  try {
-    return getPackageName().replace(/-./g, (char) => char[1].toUpperCase())
-  } catch (err) {
-    throw new Error('Name property in package.json is missing.')
-  }
-}
-
-const fileName = {
-  es: `${getPackageName()}.mjs`,
-  cjs: `${getPackageName()}.cjs`,
-  iife: `${getPackageName()}.iife.js`,
-} as const
-
 export default defineConfig({
   plugins: lazyPlugins(() => [vue()]),
-  build: {
-    lib: {
-      entry: path.resolve(
-        __dirname,
-        'src/ethiopianCalendarDateConverter-vue.ts',
-      ),
-      name: getPackageNameCamelCase(),
-      formats: ['es', 'cjs', 'iife'],
-      fileName: (format) => fileName[format as 'es' | 'cjs' | 'iife'],
+  pack: {
+    entry: {
+      [packageJson.name]: './src/ethiopianCalendarDateConverter-vue.ts',
     },
-    rollupOptions: {
-      // make sure to externalize deps that shouldn't be bundled
-      // into your library
-      external: ['vue', 'ethiopian-calendar-date-converter'],
-      output: {
-        // Provide global variables to use in the UMD build
-        // for externalized deps
-        globals: {
-          vue: 'Vue',
-          'ethiopian-calendar-date-converter': 'EthDateTime',
-        },
+    tsconfig: 'tsconfig.app.json',
+    format: ['esm', 'cjs', 'iife'],
+    platform: 'neutral',
+    // Preserve the browser targets used by the previous Vite library builds.
+    target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    minify: true,
+    dts: true,
+    globalName: packageJson.name.replace(/-./g, (char) =>
+      char[1].toUpperCase(),
+    ),
+    outExtensions: ({ format }) => ({
+      js: format === 'es' ? '.mjs' : format === 'cjs' ? '.cjs' : '.js',
+      dts: format === 'cjs' ? '.d.cts' : '.d.ts',
+    }),
+    deps: {
+      neverBundle: ['vue', 'ethiopian-calendar-date-converter'],
+    },
+    outputOptions: {
+      globals: {
+        vue: 'Vue',
+        'ethiopian-calendar-date-converter': 'EthDateTime',
       },
     },
   },

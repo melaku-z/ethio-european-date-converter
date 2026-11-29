@@ -1,34 +1,24 @@
-import path from 'path'
 import { defineConfig } from 'vite-plus'
 
 import packageJson from './package.json'
 
-const getPackageName = () => {
-  return packageJson.name
-}
-
-const getPackageNameCamelCase = () => {
-  try {
-    return getPackageName().replace(/-./g, (char) => char[1].toUpperCase())
-  } catch (err) {
-    throw new Error('Name property in package.json is missing.')
-  }
-}
-
-const fileName = {
-  es: `${getPackageName()}.mjs`,
-  cjs: `${getPackageName()}.cjs`,
-  iife: `${getPackageName()}.iife.js`,
-}
-
 export default defineConfig({
   base: './',
-  build: {
-    lib: {
-      entry: path.resolve(__dirname, 'src/ethiopianCalendarDateConverter.ts'),
-      name: getPackageNameCamelCase(),
-      formats: ['es', 'cjs', 'iife'],
-      fileName: (format) => fileName[format as keyof typeof fileName],
-    },
+  pack: {
+    entry: { [packageJson.name]: './src/ethiopianCalendarDateConverter.ts' },
+    tsconfig: 'tsconfig.json',
+    format: ['esm', 'cjs', 'iife'],
+    platform: 'neutral',
+    // Preserve the browser targets used by the previous Vite library builds.
+    target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    minify: true,
+    dts: true,
+    globalName: packageJson.name.replace(/-./g, (char) =>
+      char[1].toUpperCase(),
+    ),
+    outExtensions: ({ format }) => ({
+      js: format === 'es' ? '.mjs' : format === 'cjs' ? '.cjs' : '.js',
+      dts: format === 'cjs' ? '.d.cts' : '.d.ts',
+    }),
   },
 })

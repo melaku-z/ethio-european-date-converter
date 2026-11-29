@@ -157,9 +157,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.1(@vitest/browser@5.1.1)(vitest@5.1.1)
-      dts-bundle-generator:
-        specifier: ^10.0.0
-        version: 10.0.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -191,9 +188,6 @@ importers:
       '@vue/tsconfig':
         specifier: ^0.9.1
         version: 0.9.1(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
-      dts-bundle-generator:
-        specifier: ^10.0.0
-        version: 10.0.0
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -3075,10 +3069,6 @@ packages:
     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
     engines: {node: '>=20'}
 
-  commander@15.1.0:
-    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
-    engines: {node: '>=22.12.0'}
-
   commander@2.20.3:
     resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
 
@@ -3418,11 +3408,6 @@ packages:
   dotenv@17.4.2:
     resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
-
-  dts-bundle-generator@10.0.0:
-    resolution: {integrity: sha512-1K3NXbPWfAEVPqnNFprwsomTRK4BcL3hkjh4XosuUiPKq8Hf0oVmBVHtMeS303UsooDfD3q3//K5+OmhbxRqhg==}
-    engines: {node: '>=24.0.0'}
-    hasBin: true
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -8683,8 +8668,6 @@ snapshots:
 
   commander@14.0.3: {}
 
-  commander@15.1.0: {}
-
   commander@2.20.3: {}
 
   commander@8.3.0: {}
@@ -9027,11 +9010,6 @@ snapshots:
   dotenv@16.3.1: {}
 
   dotenv@17.4.2: {}
-
-  dts-bundle-generator@10.0.0:
-    dependencies:
-      commander: 15.1.0
-      typescript: 6.0.3
 
   dunder-proto@1.0.1:
     dependencies:

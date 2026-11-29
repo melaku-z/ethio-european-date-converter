@@ -21,11 +21,6 @@
       "matchDepNames": ["/typescript/", "/@types/", "/tsconfig/", "/vue-tsc/"]
     },
     {
-      "rangeStrategy": "replace",
-      "groupName": "dts-bundle-generator",
-      "matchDepNames": ["/dts-bundle-generator/"]
-    },
-    {
       "groupName": "capacitor",
       "matchDepNames": ["/capacitor/", "/@capacitor/"]
     },

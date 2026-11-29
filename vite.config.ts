@@ -101,13 +101,6 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ['**/*.cjs'],
-        rules: {
-          // CommonJS configuration files use require() by design.
-          'typescript/no-require-imports': 'off',
-        },
-      },
-      {
         files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts', '**/*.vue'],
         rules: {
           'constructor-super': 'off',
