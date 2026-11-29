@@ -15,7 +15,7 @@
     "@vue/tsconfig": "^0.9.1",
     "dts-bundle-generator": "^10.0.0",
     "eslint": "^9.39.5",
-    "prettier": "^3.8.4",
+    "prettier": "^3.10.1",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
