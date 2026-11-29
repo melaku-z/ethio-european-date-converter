@@ -11,4 +11,6 @@ allowBuilds:
   puppeteer: false
   sharp: false
   workerd: false
-
+minimumReleaseAgeExclude:
+  # Renovate security update: vite@8.2.4
+  - vite@8.2.4
