@@ -55,8 +55,8 @@ importers:
         specifier: ^26.0.2
         version: 26.0.2
       '@types/jsdom':
-        specifier: ^28.0.3
-        version: 28.0.3
+        specifier: ^30.0.0
+        version: 30.0.0
       '@types/koa':
         specifier: ^3.0.3
         version: 3.0.3
@@ -75,9 +75,6 @@ importers:
       '@vue/tsconfig':
         specifier: ^0.9.1
         version: 0.9.1(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
-      compress:
-        specifier: link:@types/koajs/compress
-        version: link:@types/koajs/compress
       eslint-plugin-playwright:
         specifier: ^2.12.2
         version: 2.12.2(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
@@ -88,8 +85,8 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0
       koa-compress:
-        specifier: github:koajs/compress
-        version: https://codeload.github.com/koajs/compress/tar.gz/8946c78c98c34ffb0c593a892196513e96a6acb0
+        specifier: ^5.3.0
+        version: 5.3.0
       koa-static:
         specifier: ^5.0.0
         version: 5.0.0(supports-color@10.2.2)
@@ -2315,8 +2312,8 @@ packages:
   '@types/http-errors@2.0.5':
     resolution: {integrity: sha512-r8Tayk8HJnX0FztbZN7oVqGccWgw98T/0neJphO91KkmOzug1KkofZURD4UaD5uH8AqcFLfdPErnBod0u71/qg==}
 
-  '@types/jsdom@28.0.3':
-    resolution: {integrity: sha512-/HQ2uFoetFTXuye8vzIcHw2z6Fwi7Hi/qcgC+RoS9NCyewiqxhVGqlG+ViGB6lkax481R6dmhf1I7lIGlzJStQ==}
+  '@types/jsdom@30.0.0':
+    resolution: {integrity: sha512-uAHGxujGE0cDaKGdK28zgDotFtNA7MKq5DXl8LrfdxdCI8VHcg15oJz+amHTChPNI5JpgEPQWc2xFdrw3em/nQ==}
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
@@ -4279,9 +4276,8 @@ packages:
   koa-compose@4.1.0:
     resolution: {integrity: sha512-8ODW8TrDuMYvXRwra/Kh7/rJo9BtOfPc6qO8eAfC80CnCvSjSl0bkRM24X6/XBBEyj0v1nRUQ1LyOy3dbqOWXw==}
 
-  koa-compress@https://codeload.github.com/koajs/compress/tar.gz/8946c78c98c34ffb0c593a892196513e96a6acb0:
-    resolution: {gitHosted: true, integrity: sha512-Gz1J0sEnkYaUSb3v+ribCzp9YJqNlFZOzi1D5Wr88yFsw+UDzRdSV8dN0vFjDNepMTzJI5BGVDPVwHl7fQaOJw==, tarball: https://codeload.github.com/koajs/compress/tar.gz/8946c78c98c34ffb0c593a892196513e96a6acb0}
-    version: 5.3.0
+  koa-compress@5.3.0:
+    resolution: {integrity: sha512-QiiWvHG5NnM4OHN94EijNBQFn+NzhkR0CKkYxlFMqG7Rbl5Um/JxE91DGACj6ChDfeB4KvCRYcboVaeZX7xAnQ==}
 
   koa-is-json@1.0.0:
     resolution: {integrity: sha512-+97CtHAlWDx0ndt0J8y3P12EWLwTLMXIfMnYDev3wOTwH/RpBGMlfn4bDXlMEg1u73K6XRE9BbUp+5ZAYoRYWw==}
@@ -5545,9 +5541,6 @@ packages:
 
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
-
-  undici-types@7.28.0:
-    resolution: {integrity: sha512-LJAfY+2w6HGeT8d8J1wNQsUGUEGio6NWWpwdwurQe4f6oojzCFuGLizl1KSve4irsTxyLly1QhEeE6iapdaIvQ==}
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
@@ -7962,12 +7955,12 @@ snapshots:
 
   '@types/http-errors@2.0.5': {}
 
-  '@types/jsdom@28.0.3':
+  '@types/jsdom@30.0.0':
     dependencies:
       '@types/node': 26.6.11
       '@types/tough-cookie': 4.0.5
       parse5: 8.1.1
-      undici-types: 7.28.0
+      undici-types: 8.9.0
 
   '@types/json-schema@7.0.15': {}
 
@@ -9984,7 +9977,7 @@ snapshots:
 
   koa-compose@4.1.0: {}
 
-  koa-compress@https://codeload.github.com/koajs/compress/tar.gz/8946c78c98c34ffb0c593a892196513e96a6acb0:
+  koa-compress@5.3.0:
     dependencies:
       bytes: 3.1.2
       compressible: 2.0.18
@@ -11394,8 +11387,6 @@ snapshots:
       which-boxed-primitive: 1.1.1
 
   undici-types@5.26.5: {}
-
-  undici-types@7.28.0: {}
 
   undici-types@8.9.0: {}
 

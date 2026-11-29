@@ -7,6 +7,10 @@ import { configDefaults, defineConfig, lazyPlugins } from 'vite-plus'
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: {
+    // All application components use the Composition API.
+    __VUE_OPTIONS_API__: false,
+  },
   lint: {
     plugins: ['oxc', 'typescript', 'unicorn', 'vue', 'import'],
     jsPlugins: [
