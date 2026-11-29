@@ -27,8 +27,8 @@
     "type-check": "vue-tsc --build --force",
     "format": "vp fmt",
     "format:check": "vp fmt --check",
-    "check": "vp check && pnpm run type-check",
-    "check:fix": "vp check --fix && pnpm run type-check",
+    "check": "pnpm run build:dependencies && vp check && pnpm run type-check",
+    "check:fix": "pnpm run build:dependencies && vp check --fix && pnpm run type-check",
     "verify-for-ci": "pnpm check && pnpm build && pnpm test && pnpm run test:e2e",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix"
