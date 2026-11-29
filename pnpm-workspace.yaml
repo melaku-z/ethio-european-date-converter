@@ -2,6 +2,7 @@ packages:
   - 'packages/*'
   - 'mobile'
   - 'desktop'
+pmOnFail: ignore
 minimumReleaseAge: 2880 # two day
 overrides:
   ethiopian-calendar-date-converter: workspace:*
