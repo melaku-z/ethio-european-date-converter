@@ -62,19 +62,19 @@
     "typescript": "~6.0.3",
     "vite": "catalog:",
     "vite-plugin-pwa": "^2.0.0",
+    "vite-plus": "catalog:",
     "vite-ssg": "^28.3.0",
     "vitest": "catalog:",
     "vitest-fail-on-console": "^0.10.1",
     "vue-tsc": "^3.3.5",
     "workbox-window": "^7.4.1",
-    "wrangler": "^4.169.0",
-    "vite-plus": "catalog:"
+    "wrangler": "^4.169.0"
   },
   "devEngines": {
     "node": ">=26",
     "packageManager": {
       "name": "pnpm",
-      "version": "12"
+      "version": "^12.23.0"
     }
   },
   "private": true
