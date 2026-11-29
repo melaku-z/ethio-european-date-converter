@@ -67,18 +67,18 @@
     "koa-static": "^5.0.0",
     "lighthouse": "^13.6.0",
     "npm-run-all2": "^9.1.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "prettier": "^3.8.4",
-    "puppeteer": "^25.18.1",
+    "puppeteer": "^25.19.0",
     "typescript": "~6.0.3",
-    "vite": "^8.2.2",
+    "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "vite-ssg": "^28.3.0",
     "vitest": "^5.1.2",
     "vitest-fail-on-console": "^0.10.1",
     "vue-tsc": "^3.3.5",
     "workbox-window": "^7.4.1",
-    "wrangler": "^4.167.0"
+    "wrangler": "^4.169.0"
   },
   "devEngines": {
     "node": ">=26",
