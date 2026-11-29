@@ -1,6 +1,6 @@
 import { flushPromises } from '@vue/test-utils'
 import { EthDateTime } from 'ethiopian-calendar-date-converter'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 
 import { useEthTodayDateTimeText } from '../src/ethiopianCalendarDateConverter-vue'
 

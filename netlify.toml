@@ -1,5 +1,5 @@
 [build]
 
-  publish = "dist/"
+publish = "dist/"
 
-  command = "pnpm run build"
+command = "pnpm run build"

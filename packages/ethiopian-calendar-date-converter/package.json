@@ -1,7 +1,7 @@
 {
   "name": "ethiopian-calendar-date-converter",
   "description": "Convert dates between Ethiopian and European/Gregorian calendars",
-  "version": "2.1.6",
+  "version": "2.1.7",
   "keywords": [
     "Calendar Converter",
     "Ethiopian Calendar"
@@ -9,24 +9,25 @@
   "author": "Melaku Zewdu <melaku44@gmail.com>",
   "type": "module",
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.1.2",
-    "dts-bundle-generator": "^10.0.0",
-    "eslint": "^9.39.5",
-    "prettier": "^3.10.1",
+    "@vitest/coverage-v8": "catalog:",
     "typescript": "~6.0.3",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vite-plus": "catalog:"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vp test run",
     "prepublishOnly": "pnpm lint && pnpm build && pnpm test",
-    "dev": "vite --host",
-    "build": "tsc && vite build && dts-bundle-generator --config ./dts-bundle-generator.config.cjs",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "lint:scripts": "eslint . --ext .ts --fix",
-    "lint": "pnpm lint:scripts && pnpm format",
-    "format": "prettier . --write"
+    "dev": "vp dev --host",
+    "build": "tsc && vp pack",
+    "test:watch": "vp test",
+    "test:coverage": "vp test run --coverage",
+    "lint:scripts": "vp lint",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "lint:fix": "vp lint --fix",
+    "format:check": "vp fmt --check",
+    "check": "vp check"
   },
   "devEngines": {
     "node": ">=26",
@@ -50,9 +51,14 @@
   "types": "./dist/ethiopian-calendar-date-converter.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/ethiopian-calendar-date-converter.d.ts",
-      "require": "./dist/ethiopian-calendar-date-converter.cjs",
-      "import": "./dist/ethiopian-calendar-date-converter.mjs"
+      "import": {
+        "types": "./dist/ethiopian-calendar-date-converter.d.ts",
+        "default": "./dist/ethiopian-calendar-date-converter.mjs"
+      },
+      "require": {
+        "types": "./dist/ethiopian-calendar-date-converter.d.cts",
+        "default": "./dist/ethiopian-calendar-date-converter.cjs"
+      }
     }
   }
 }

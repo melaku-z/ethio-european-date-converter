@@ -6,7 +6,7 @@ import { Server } from 'http'
 import lighthouse from 'lighthouse'
 import Result from 'lighthouse/types/lhr/lhr'
 import puppeteer from 'puppeteer'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
 
 import { startServer } from './serverStartup'
 
@@ -56,17 +56,19 @@ describe('home page', async () => {
       { args: ['--no-sandbox'] },
     )
 
-    const { lhr, report } = (await lighthouse('http://localhost:8001/', {
-      port: Number(new URL(browser.wsEndpoint()).port),
-      output: ['html'],
-      logLevel: 'error',
-    }))!
+    try {
+      const { lhr, report } = (await lighthouse('http://localhost:8001/', {
+        port: Number(new URL(browser.wsEndpoint()).port),
+        output: ['html'],
+        logLevel: 'error',
+      }))!
 
-    // await writeFile('tests/lhreport.html', String(report))
-    const [result, expectedResult] = getLightHouseSummary(lhr)
-    expect(result).toEqual(expectedResult)
-
-    await browser.close()
+      // await writeFile('tests/lhreport.html', String(report))
+      const [result, expectedResult] = getLightHouseSummary(lhr)
+      expect(result).toEqual(expectedResult)
+    } finally {
+      await browser.close()
+    }
   }, 40000)
 })
 

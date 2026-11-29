@@ -1,6 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "group:allNonMajor", "schedule:monthly"],
+  "extends": [
+    "config:recommended",
+    "group:allNonMajor",
+    "schedule:monthly",
+    "group:vitePlus"
+  ],
   "rangeStrategy": "bump",
   "postUpdateOptions": ["pnpmDedupe"],
   "minimumReleaseAge": "2 days",
@@ -14,23 +19,6 @@
       "rangeStrategy": "replace",
       "groupName": "typescript",
       "matchDepNames": ["/typescript/", "/@types/", "/tsconfig/", "/vue-tsc/"]
-    },
-    {
-      "rangeStrategy": "replace",
-      "groupName": "dts-bundle-generator",
-      "matchDepNames": ["/dts-bundle-generator/"]
-    },
-    {
-      "groupName": "prettier",
-      "matchDepNames": ["/prettier/"]
-    },
-    {
-      "groupName": "eslint",
-      "matchDepNames": ["/eslint/", "/@eslint/"]
-    },
-    {
-      "groupName": "vitest",
-      "matchDepNames": ["/vitest/", "/@vitest/"]
     },
     {
       "groupName": "capacitor",
