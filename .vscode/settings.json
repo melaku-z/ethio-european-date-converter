@@ -2,11 +2,7 @@
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "css.validate": false,
-  "postcss.validate": false,
-  "stylelint.validate": ["css", "postcss", "vue"],
-  "emmet.includeLanguages": {
-    "postcss": "css"
-  },
+  "stylelint.validate": ["css", "vue"],
   "files.exclude": {
     "**/node_modules": true,
     "dist": true

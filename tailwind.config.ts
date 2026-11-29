@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss'
 
 export default {
-  content: ['./index.html', './src/**/*.{vue,html,ts,postcss,css}'],
+  content: ['./index.html', './src/**/*.{vue,html,ts,css}'],
   theme: {
     extend: {
       colors: {

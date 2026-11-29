@@ -114,7 +114,7 @@ const ethCalText = computed(() =>
   </div>
 </template>
 
-<style lang="postcss">
+<style>
 @reference "../assets/main.css";
 
 .card {

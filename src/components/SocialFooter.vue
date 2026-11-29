@@ -31,7 +31,7 @@
   </section>
 </template>
 
-<style scoped lang="postcss">
+<style scoped>
 @reference "../assets/main.css";
 
 .social-footer {

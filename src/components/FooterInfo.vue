@@ -32,7 +32,7 @@
   </details>
 </template>
 
-<style lang="postcss" scoped>
+<style scoped>
 @reference "../assets/main.css";
 
 details {

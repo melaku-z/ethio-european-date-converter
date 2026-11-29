@@ -3,7 +3,6 @@
     "Vue.vscode-typescript-vue-plugin",
     "vue.volar",
     "stylelint.vscode-stylelint",
-    "cpylua.language-postcss",
     "bradlc.vscode-tailwindcss",
     "sonarsource.sonarlint-vscode",
     "vitest.explorer",
