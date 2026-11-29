@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Ethiopian Calendar Converter",
-  "version": "4.2.3",
+  "version": "4.2.4",
   "identifier": "com.ethiopian-calendar-converter.app",
   "build": {
     "beforeBuildCommand": "pnpm -w run build",
@@ -12,7 +12,7 @@
   "bundle": {
     "active": true,
     "category": "Utility",
-    "copyright": "Copyright (c) 2024 melaku.zewdu",
+    "copyright": "Copyright (c) 2026 melaku.zewdu",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
