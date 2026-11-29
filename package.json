@@ -61,7 +61,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-vue": "^10.12.1",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "koa": "^3.3.0",
     "koa-compress": "github:koajs/compress",
     "koa-static": "^5.0.0",
