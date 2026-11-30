@@ -1,6 +1,5 @@
 import {
   fourYears,
-  globalTimeDifference,
   maxEurDate,
   minEurDate,
   oneDay,
@@ -125,7 +124,8 @@ function toEthiopianDateTime(eurDate: Date): EthDateTime {
   if (!eurDateIsConvertible(eurDate))
     throw `Out of range input year: ${eurDate.getFullYear()}`
   const difference =
-    eurDate.getTime() - new Date(Date.UTC(1971, 8, 12)).getTime()
+    Date.UTC(eurDate.getFullYear(), eurDate.getMonth(), eurDate.getDate(), 12) -
+    Date.UTC(1971, 8, 12, 12)
   const fourYearsPassed = Math.floor(difference / fourYears)
   let remainingYears = Math.floor(
     (difference - fourYearsPassed * fourYears) / oneYear,
@@ -160,11 +160,6 @@ function toEthiopianDateTime(eurDate: Date): EthDateTime {
 }
 
 function toEuropeanDate(ethDate: EthDateTime): Date {
-  const initialEuropean = new Date(
-    new Date(
-      Date.UTC(ethDate.year, ethDate.month - 1, ethDate.date),
-    ).getTime() + globalTimeDifference,
-  )
   if (ethDate.month === 13) {
     let maxDate
     if (ethDate.year % 4 === 3) maxDate = 6
@@ -179,38 +174,23 @@ function toEuropeanDate(ethDate: EthDateTime): Date {
       throw errMsg
     }
   }
-  for (let count = -8; count < 9; count++) {
-    const eurDate = new Date(initialEuropean.getTime() + count * oneDay)
-    const difference =
-      eurDate.getTime() - new Date(Date.UTC(1971, 8, 12)).getTime()
-    const fourYearsPassed = Math.floor(difference / fourYears)
-    let remainingYears = Math.floor(
-      (difference - fourYearsPassed * fourYears) / oneYear,
-    )
-    if (remainingYears === 4) {
-      remainingYears = 3
-    }
-    const remainingMonths = Math.floor(
-      (difference - fourYearsPassed * fourYears - remainingYears * oneYear) /
-        (30 * oneDay),
-    )
-    const remainingDays = Math.floor(
-      (difference -
-        fourYearsPassed * fourYears -
-        remainingYears * oneYear -
-        remainingMonths * 30 * oneDay) /
-        oneDay,
-    )
-    if (
-      ethDate.date === remainingDays + 1 &&
-      ethDate.month === remainingMonths + 1
-    ) {
-      if (!eurDateIsConvertible(eurDate))
-        throw `Out of range input year: ${eurDate.getFullYear()}`
-      return eurDate
-    }
-  }
-  throw `Date not converted: ${ethDate.year},  ${ethDate.month},  ${ethDate.date}, `
+
+  const yearDifference = ethDate.year - 1964
+  const fourYearsPassed = Math.floor(yearDifference / 4)
+  const remainingYears = yearDifference - fourYearsPassed * 4
+  const daysSinceEpoch =
+    (fourYearsPassed * fourYears +
+      remainingYears * oneYear +
+      (ethDate.month - 1) * 30 * oneDay +
+      (ethDate.date - 1) * oneDay) /
+    oneDay
+  const eurDate = new Date(1971, 8, 12)
+
+  eurDate.setDate(eurDate.getDate() + daysSinceEpoch)
+
+  if (!eurDateIsConvertible(eurDate))
+    throw `Out of range input year: ${eurDate.getFullYear()}`
+  return eurDate
 }
 
 function leftpadZero(Num: number, length = 2): string {
