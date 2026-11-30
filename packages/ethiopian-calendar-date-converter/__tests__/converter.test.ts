@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vite-plus/test'
 
 import { EthDateTime } from '../src/ethiopianCalendarDateConverter'
 
+declare const process: {
+  env: Record<string, string | undefined>
+}
+
 const fixture = {
   dates: [
     {
@@ -33,6 +37,52 @@ describe('conversion', () => {
       expect(convertedEthiopianDate.minute).toBe(fixtureEthiopianDate.minute)
       expect(convertedEthiopianDate.second).toBe(fixtureEthiopianDate.second)
     })
+  })
+
+  it('converts dates consistently outside UTC', () => {
+    const originalTimeZone = process.env.TZ
+
+    try {
+      for (const timeZone of [
+        'Africa/Addis_Ababa',
+        'Asia/Tokyo',
+        'America/New_York',
+      ]) {
+        process.env.TZ = timeZone
+
+        const newYearMorning = EthDateTime.fromEuropeanDate(
+          new Date(2023, 8, 12, 1, 30),
+        )
+        expect([
+          newYearMorning.year,
+          newYearMorning.month,
+          newYearMorning.date,
+          newYearMorning.hour,
+          newYearMorning.minute,
+        ]).toEqual([2016, 1, 1, 1, 30])
+
+        const previousEvening = EthDateTime.fromEuropeanDate(
+          new Date(2023, 8, 11, 21, 0),
+        )
+        expect([
+          previousEvening.year,
+          previousEvening.month,
+          previousEvening.date,
+          previousEvening.hour,
+          previousEvening.minute,
+        ]).toEqual([2015, 13, 6, 21, 0])
+
+        expect(
+          new EthDateTime(2016, 1, 1).toEuropeanDate().toDateString(),
+        ).toBe(new Date(2023, 8, 12).toDateString())
+      }
+    } finally {
+      if (originalTimeZone === undefined) {
+        delete process.env.TZ
+      } else {
+        process.env.TZ = originalTimeZone
+      }
+    }
   })
 
   it('initialises Ethiopian date', () => {
