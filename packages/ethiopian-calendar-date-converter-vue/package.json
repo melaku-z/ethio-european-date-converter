@@ -22,7 +22,7 @@
     "ethiopian-calendar-date-converter": "workspace:*"
   },
   "peerDependencies": {
-    "vue": "^3.5.46"
+    "vue": "^3.5.48"
   },
   "scripts": {
     "test": "vp test run",
