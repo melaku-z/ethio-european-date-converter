@@ -18,7 +18,7 @@ minimumReleaseAgeExclude:
   # Renovate security update: vite@8.2.4
   - vite@8.2.4
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vitest: 5.1.2
   vite-plus: 1.11.1
   '@vitest/coverage-v8': 5.1.2
