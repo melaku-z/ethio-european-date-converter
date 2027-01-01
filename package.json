@@ -38,25 +38,25 @@
     "ethiopian-calendar-date-converter": "workspace:*",
     "ethiopian-calendar-date-converter-vue": "workspace:*",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.46"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/node26": "^26.0.2",
     "@types/jsdom": "^30.0.0",
     "@types/koa": "^3.0.3",
     "@types/koa-static": "^4.0.4",
     "@types/node": "^26.6.11",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
-    "eslint-plugin-playwright": "^2.12.2",
-    "jsdom": "^31.0.1",
-    "koa": "^3.3.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "jsdom": "^31.3.0",
+    "koa": "^3.3.1",
     "koa-compress": "^5.3.0",
     "koa-static": "^5.0.0",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.9.1",
     "npm-run-all2": "^9.1.0",
     "puppeteer": "^25.19.0",
     "typescript": "~6.0.3",
@@ -68,7 +68,7 @@
     "vitest-fail-on-console": "^0.10.1",
     "vue-tsc": "^3.3.5",
     "workbox-window": "^7.4.1",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.177.0"
   },
   "devEngines": {
     "node": ">=26",
